@@ -1,0 +1,160 @@
+{
+ "seed": 2024,
+ "unpopular": [
+  2,
+  3
+ ],
+ "family": "zwei Arten, nach Art",
+ "points": {
+  "4": {
+   "vorab": {
+    "erste": {
+     "value": 1.047619,
+     "se": 0.0,
+     "fraction": "22/21"
+    },
+    "zweite": {
+     "value": 0.47619,
+     "se": 0.0,
+     "fraction": "10/21"
+    }
+   },
+   "vorab_cases": 144,
+   "dr": {
+    "erste": {
+     "value": 0.77351,
+     "se": 0.002695
+    },
+    "zweite": {
+     "value": 0.612929,
+     "se": 0.003292
+    }
+   },
+   "dr_draws": 100000
+  },
+  "8": {
+   "vorab": {
+    "erste": {
+     "value": 1.12585,
+     "se": 0.0,
+     "fraction": "331/294"
+    },
+    "zweite": {
+     "value": 0.479025,
+     "se": 0.0,
+     "fraction": "845/1764"
+    }
+   },
+   "vorab_cases": 1680,
+   "dr": {
+    "erste": {
+     "value": 0.624036,
+     "se": 0.002728
+    },
+    "zweite": {
+     "value": 0.561964,
+     "se": 0.002498
+    }
+   },
+   "dr_draws": 100000
+  },
+  "12": {
+   "vorab": {
+    "erste": {
+     "value": 1.322328,
+     "se": 0.0,
+     "fraction": "115463/87318"
+    },
+    "zweite": {
+     "value": 0.467767,
+     "se": 0.0,
+     "fraction": "81689/174636"
+    }
+   },
+   "vorab_cases": 22176,
+   "dr": {
+    "erste": {
+     "value": 0.588554,
+     "se": 0.002573
+    },
+    "zweite": {
+     "value": 0.541119,
+     "se": 0.002385
+    }
+   },
+   "dr_draws": 100000
+  },
+  "24": {
+   "vorab": {
+    "erste": {
+     "value": 2.07125,
+     "se": 0.012
+    },
+    "zweite": {
+     "value": 0.449484,
+     "se": 0.006123
+    }
+   },
+   "vorab_runs": 4000,
+   "dr": {
+    "erste": {
+     "value": 0.554423,
+     "se": 0.003863
+    },
+    "zweite": {
+     "value": 0.515774,
+     "se": 0.003588
+    }
+   },
+   "dr_draws": 40000
+  },
+  "48": {
+   "vorab": {
+    "erste": {
+     "value": 3.653899,
+     "se": 0.014856
+    },
+    "zweite": {
+     "value": 0.455223,
+     "se": 0.006315
+    }
+   },
+   "vorab_runs": 4000,
+   "dr": {
+    "erste": {
+     "value": 0.535516,
+     "se": 0.005283
+    },
+    "zweite": {
+     "value": 0.508353,
+     "se": 0.005014
+    }
+   },
+   "dr_draws": 20000
+  },
+  "96": {
+   "vorab": {
+    "erste": {
+     "value": 6.889826,
+     "se": 0.028862
+    },
+    "zweite": {
+     "value": 0.447624,
+     "se": 0.008833
+    }
+   },
+   "vorab_runs": 2000,
+   "dr": {
+    "erste": {
+     "value": 0.531381,
+     "se": 0.008172
+    },
+    "zweite": {
+     "value": 0.515079,
+     "se": 0.00827
+    }
+   },
+   "dr_draws": 8000
+  }
+ }
+}
