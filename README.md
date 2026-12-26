@@ -47,7 +47,7 @@ abwechselnd oder zufällig durchmischt), **gemischte Wünsche** (ganze Prozent, 
 | Feste Regel | wiederholt den lexikografisch kleinsten vollständigen Plan auf dem Träger des Rests (Hall-Bedingung), Gewicht = kleinster Rest |
 | Größtes Gewicht zuerst | wie oben, Plan mit größter Summe der Restanteile, Gleichstand lexikografisch (eigener ganzzahliger Transportlöser) |
 | Los vorab | Reihenfolge der Personen **und** eine Reihenfolge der Schichtarten auslosen, dann die feste Regel (200 Auslosungen) |
-| Abhängiges Runden | Gandhi, Khuller, Parthasarathy, Srinivasan, Abschnitt 2.1; Kreis aus einem ausgelosten Weg (2 000 Ziehungen) |
+| Abhängiges Runden | nach Gandhi, Khuller, Parthasarathy, Srinivasan, Abschnitt 2.1; Abweichung: dort Kreissuche per Tiefensuche, hier Kreis aus einem ausgelosten Weg (2 000 Ziehungen) |
 
 R wird in ganzen Zahlen gezählt (Var(Z) = 0 und R = 1 sind darum Beweise für die Zerlegungen). Bei Stichproben steht der Standardfehler dabei (Streuung der
 Werte je Auslosung bzw. Ziehung). „Nicht trennbar“ heißt: der Abstand ist höchstens 2 Standardfehler. Sind alle Personen gleich und benutzt die Regel keine
@@ -337,12 +337,14 @@ Die exakten Werte (24 und 0, die sechs Schichtpaare, 22/21, 331/294, 115463/8731
 
 * Gandhi, Khuller, Parthasarathy, Srinivasan, *Dependent Rounding and its Applications to Approximation Algorithms*,
   [PDF](https://www.cs.umd.edu/~srin/PDF/2006/depround-jou.pdf): Einleitung (P1 bis P3, bipartit) und Abschnitt 2.1 (Verfahren), Textauszug gelesen; Beweise nicht
-  nachgeprüft.
+  nachgeprüft. Die Arbeit sucht in jedem Schritt per Tiefensuche einen Kreis oder einen nicht verlängerbaren Weg, die Demo lost einen Kreis aus; die Beweise zu P1
+  bis P3 benutzen die Art der Suche nicht (eigene Lesart).
 * Chekuri, Vondrák, Zenklusen, *Dependent Randomized Rounding for Matroid Polytopes and Applications*, [arXiv 0909.4348](https://arxiv.org/abs/0909.4348): Satz 1.1
   und die Bemerkung nach Korollar 1.2 (Textauszug); Beweise nicht nachgeprüft.
-* Karlin, Klein, Oveis Gharan, *A (Slightly) Improved Approximation Algorithm for Metric TSP*, [arXiv 2007.01409](https://arxiv.org/abs/2007.01409): Kurzfassung,
-  Satz 1.1, Abschnitt 1.1 und Anfang von Abschnitt 2.4 (Textauszug). Die Aussage „stark Rayleigh, also negativ assoziiert“ zitiert die Arbeit von Borcea, Brändén
-  und Liggett; diese ist nicht gelesen.
+* Karlin, Klein, Oveis Gharan, *A (Slightly) Improved Approximation Algorithm for Metric TSP*, [arXiv 2007.01409](https://arxiv.org/abs/2007.01409): Satz 1.1,
+  Abschnitt 1.1 und Anfang von Abschnitt 2.4 (Textauszug).
+* Borcea, Brändén, Liggett, *Negative Dependence and the Geometry of Polynomials*, [arXiv 0707.2340](https://arxiv.org/abs/0707.2340): Satz 4.9 (stark Rayleigh
+  folgt CNA+, also auch negative Assoziation).
 * Feige, Vondrák, *The Submodular Welfare Problem with Demand Queries*, Theory of Computing 6 (2010),
   [PDF](https://theoryofcomputing.org/articles/v006a011/v006a011.pdf): Abschnitt 1.2 (Regel, Lemma 1.5, der Satz zur vollen Abstimmung), Textauszug; Beweis nicht
   nachgeprüft.

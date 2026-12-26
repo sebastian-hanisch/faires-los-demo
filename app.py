@@ -120,15 +120,28 @@ Schichtarten hat **n/4 Plätze**, und **jede Ziehung** muss sie treffen. Beim un
 
 Ein **Los** gibt jeder Person genau ihre **zugesagte Chance** auf jede Schichtart und hält dabei alle Plätze. Ein Los heißt hier **fair**, wenn jede Person genau ihre
 zugesagte Chance hat; über Gruppen sagt das nichts. Ein **Team** fragt: Wie viele unbeliebte Schichten bekommen wir zusammen? Die vier Regeln dieser Seite
-antworten darauf nicht alle gleich. Weiter unten: **Die Teams**, die Experimente 1 bis 4, der Reiter **Und wenn nicht Sie ziehen?**, **🚧 Wo die Annahmen enden** und der Expander
+antworten darauf nicht alle gleich. Zum Einstieg gibt es den Expander **💬 In einfachen Worten**. Weiter unten: **Die Teams**, die Experimente 1 bis 4, der Reiter **Und wenn nicht Sie ziehen?**, **🚧 Wo die Annahmen enden** und der Expander
 **📐 Mathematische Formulierung**.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/faires-schichtlos-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Schichten werden ausgelost. Ein **exaktes** Los gibt jeder Person genau ihre zugesagte Chance und besetzt in jeder Ziehung alle Plätze. Auch wie viele unbeliebte Schichten ein **Team** im Mittel bekommt, steht damit fest. Wie weit eine einzelne Ziehung davon entfernt liegen kann, legt die Zusage an die Personen nicht fest.
+
+Die Demo vergleicht mehrere Losregeln. Beim abhängigen Runden gibt es für jedes Team eine bewiesene Grenze der Schwankung: eine engere bei einer unbeliebten Schichtart, eine gröbere bei zwei. Für die anderen Regeln folgt daraus nichts. Alle Personen, Chancen und Teams sind ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/faires-schichtlos-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert abhängiges Runden", expanded=True):
     st.markdown(
         """
-1. Jede Chance, die noch weder 0 noch 1 ist, ist offen. Man sucht einen **Kreis** aus offenen Chancen (abwechselnd Person und Schichtart; hier per ausgelostem Weg).
+1. Jede Chance, die noch weder 0 noch 1 ist, ist offen. Man sucht einen **Kreis** aus offenen Chancen (abwechselnd Person und Schichtart). Gandhi u. a. suchen ihn per Tiefensuche; diese Seite lost ihn mit einem Zufallsweg aus.
 2. Die Chancen auf dem Kreis teilt man abwechselnd in **A** und **B** und verschiebt: A hoch und B runter um denselben Betrag, oder umgekehrt.
 3. **Handschritt** auf einem Viererkreis mit 0,7 (A, zweimal) und 0,3 (B, zweimal): nach oben passt höchstens +0,3, nach unten höchstens 0,7. Mit
    Wahrscheinlichkeit 0,7 steigt A um 0,3 (B sinkt), mit 0,3 sinkt A um 0,7 (B steigt). Die erwartete Änderung ist 0,7 · 0,3 − 0,3 · 0,7 = 0: Jede Chance bleibt im
@@ -478,19 +491,28 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/faires-schichtlos-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist eine Tabelle zugesagter Chancen: für jede Person $i$ und jede Schichtart $j$ ein Wert $y_{ij}$. Gesucht ist eine Zufallsverteilung
-über Pläne, die jede Chance genau trifft und in jedem Plan jede Schichtart genau $n/4$-mal vergibt. Gemessen wird die Zahl $Z$ unbeliebter Schichten eines Teams.
+**Lesehilfe.** Gegeben ist für jede Person und jede Schichtart eine zugesagte Chance. Gesucht ist eine Zufallsverteilung über Dienstpläne, die jede Chance genau trifft und in jedem Plan jede Schichtart gleich oft vergibt. Gemessen wird, wie stark die Zahl unbeliebter Schichten eines Teams schwankt, verglichen mit unabhängigem Würfeln, das die Platzzahlen nicht einhält.
 
 | Symbol | Bedeutung |
 |---|---|
-| $n$ | Zahl der Personen (hier 12, 24 oder 48; jede Schichtart hat $n/4$ Plätze) |
-| $y_{ij}$ | zugesagte Chance, dass Person $i$ Schichtart $j$ bekommt; Zeilensumme 1, Spaltensumme $n/4$ |
-| $U$ | Menge der unbeliebten Schichtarten, $p_i = \sum_{j\in U} y_{ij}$ |
-| $G$, $k$ | Team und seine Größe (hier $k = n/2$) |
-| $W_i$, $Z$ | $W_i = 1$, wenn $i$ eine Schicht aus $U$ bekommt; $Z = \sum_{i\in G} W_i$ |
-| $R(G)$ | Streuungszahl |
+| $n$ | Zahl der Personen; jede Schichtart hat $n/4$ Plätze |
+| $y_{ij}$ | zugesagte Chance, dass Person $i$ Schichtart $j$ bekommt |
+| $U$, $p_i$ | unbeliebte Schichtarten und Chance der Person $i$ auf eine davon |
+| $G$, $k$ | Team und seine Größe |
+| $W_i$, $Z$ | ob $i$ eine unbeliebte Schicht bekommt ($1$ oder $0$), und ihre Summe im Team |
+| $R(G)$ | Streuungszahl: Varianz von $Z$ geteilt durch die beim unabhängigen Würfeln |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/faires-schichtlos-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
+Hier ist $n$ 12, 24 oder 48 und $k = n/2$; die Zeilensummen von $y$ sind 1, die Spaltensummen $n/4$. Es ist $p_i = \sum_{j\in U} y_{ij}$, $W_i = 1$, wenn $i$ eine Schicht aus $U$ bekommt,
+und $Z = \sum_{i\in G} W_i$. Die Streuungszahl ist
 
 $$R(G) = \frac{\operatorname{Var}(Z)}{\sum_{i\in G} p_i\,(1-p_i)}$$
 
@@ -505,7 +527,8 @@ Ganzzahligkeit des Transportproblems (eine Verallgemeinerung des Satzes von Birk
 - **Größtes Gewicht zuerst:** wie oben, aber der Plan mit der größten Summe der Restanteile; bei Gleichstand der lexikografisch kleinste.
 - **Los vorab:** Die Reihenfolge der Personen und **eine** Reihenfolge der Schichtarten gleichverteilt auslosen, dann die feste Regel in diesen Reihenfolgen.
 - **Abhängiges Runden:** offene Kanten sind die $y_{ij}$ zwischen 0 und 1. Startknoten gleichverteilt unter den Personen und Schichtarten mit offener
-  Kante, dann je Schritt ein Nachbar gleichverteilt, nie direkt zurück, bis sich ein Knoten wiederholt. Den Kreis abwechselnd in $A$ und $B$ teilen:
+  Kante, dann je Schritt ein Nachbar gleichverteilt, nie direkt zurück, bis sich ein Knoten wiederholt (Gandhi u. a. suchen den Kreis oder einen nicht verlängerbaren
+  Weg per Tiefensuche; die Beweise zu P1 bis P3 benutzen die Art der Suche nicht, eigene Lesart). Den Kreis abwechselnd in $A$ und $B$ teilen:
 
 $$\text{auf} = \min\Bigl(\min_{A}(1-y),\ \min_{B} y\Bigr), \qquad \text{ab} = \min\Bigl(\min_{A} y,\ \min_{B}(1-y)\Bigr)$$
 
@@ -566,8 +589,8 @@ Verwandte Frage mit Werten statt Anteilen: die Demo [Sekretärproblem](https://s
 [Dependent Rounding and its Applications to Approximation Algorithms](https://www.cs.umd.edu/~srin/PDF/2006/depround-jou.pdf), Einleitung (P1 bis P3) und
 Abschnitt 2.1 (Verfahren). Chekuri, Vondrák, Zenklusen, [Dependent Randomized Rounding for Matroid Polytopes](https://arxiv.org/abs/0909.4348), Satz 1.1 und
 die Bemerkung nach Korollar 1.2. Karlin, Klein, Oveis Gharan, [A (Slightly) Improved Approximation Algorithm for Metric TSP](https://arxiv.org/abs/2007.01409),
-Satz 1.1, Abschnitt 1.1 und Anfang von 2.4 (dort: gewichtsuniforme Spannbaumverteilungen sind stark Rayleigh, solche Verteilungen sind negativ assoziiert; dafür
-verweist die Arbeit auf Borcea, Brändén und Liggett, die hier nicht gelesen wurden). Feige, Vondrák,
+Satz 1.1, Abschnitt 1.1 und Anfang von 2.4 (dort: gewichtsuniforme Spannbaumverteilungen sind stark Rayleigh, solche Verteilungen sind negativ assoziiert).
+Borcea, Brändén, Liggett, [Negative Dependence and the Geometry of Polynomials](https://arxiv.org/abs/0707.2340), Satz 4.9 (stark Rayleigh folgt CNA+, also auch negative Assoziation). Feige, Vondrák,
 [The Submodular Welfare Problem with Demand Queries](https://theoryofcomputing.org/articles/v006a011/v006a011.pdf), Abschnitt 1.2 (Regel und Lemma 1.5).
         """
     )

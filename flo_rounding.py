@@ -1,4 +1,5 @@
-"""Abhängiges Runden (Gandhi, Khuller, Parthasarathy, Srinivasan 2006, Abschnitt 2.1) auf dem bipartiten Graphen Personen - Schichtarten.
+"""Abhängiges Runden (nach Gandhi, Khuller, Parthasarathy, Srinivasan 2006, Abschnitt 2.1) auf dem bipartiten Graphen Personen - Schichtarten.
+Abweichung: Die Arbeit sucht den Kreis per Tiefensuche, hier wird er mit einem Zufallsweg ausgelost.
 
 Offene Kanten sind die Werte 0 < x < D. Ein Schritt sucht einen Kreis (Zufallsweg: Start gleichverteilt unter den Knoten mit offener Kante, dann je Schritt
 ein Nachbar gleichverteilt, nie direkt zurück, bis sich ein Knoten wiederholt), teilt ihn abwechselnd in A und B und verschiebt:
